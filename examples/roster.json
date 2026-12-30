@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "delimiter": ",",
+  "columns": [
+    "member_id",
+    "team",
+    "role"
+  ]
+}

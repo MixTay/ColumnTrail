@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare CSV headers, delimiters and row widths offline. Try the built-in example or check two local files.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ColumnTrail · CSV checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="ColumnTrail">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <rect width="34" height="34" rx="9" fill="#104d44"/>
+        <path stroke="#eaf6df" stroke-width="3.5" stroke-linecap="round" d="M9 10v14M17 10v7M25 10v14"/>
+        <circle cx="17" cy="24" r="2.4" fill="#ebfc78"/>
+      </svg>
+      ColumnTrail
+    </div>
+    <div class="tools">
+      <span class="privacy">
+        <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+        </svg>
+        <span data-t="local">Processed on this device</span>
+      </span>
+      <button id="language" class="outline" lang="ru">Русский</button>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1 data-t="title">What changed in your CSV?</h1>
+      <p data-t="sub">Compare headers, column order, separators and row widths.</p>
+    </div>
+    <div class="tools">
+      <button id="demo" class="link" data-t="demo">Load example</button>
+      <button id="clear" class="outline" data-t="clear">Clear both</button>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to run ColumnTrail locally.</noscript>
+  <div class="panes">
+    <section class="card" id="referencePane">
+      <div class="line">
+        <h2><span class="step">01</span> <label for="reference" data-t="reference">Reference</label></h2>
+        <input type="file" id="referenceFile" hidden>
+        <button class="outline open" id="referenceOpen" data-t="openRef">Open CSV or JSON</button>
+      </div>
+      <textarea id="reference" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-describedby="referenceNote" placeholder="Paste or drop a CSV here"></textarea>
+      <div class="line bottom">
+        <span id="referenceNote"></span>
+        <label><span data-t="sep">Separator</span> <select id="referenceSep"></select></label>
+      </div>
+    </section>
+    <section class="card" id="candidatePane">
+      <div class="line">
+        <h2><span class="step">02</span> <label for="candidate" data-t="candidate">New export</label></h2>
+        <input type="file" id="candidateFile" hidden>
+        <button class="outline open" id="candidateOpen" data-t="open">Open CSV</button>
+      </div>
+      <textarea id="candidate" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-describedby="candidateNote" placeholder="Paste or drop a CSV here"></textarea>
+      <div class="line bottom">
+        <span id="candidateNote"></span>
+        <label><span data-t="sep">Separator</span> <select id="candidateSep"></select></label>
+      </div>
+    </section>
+  </div>
+  <div class="actions">
+    <div>
+      <button id="save" class="link" data-t="save">Save reference headers (.json)</button>
+      <span class="muted" data-t="tip">Check header names before sharing.</span>
+    </div>
+    <button id="compare" class="primary"><span data-t="compare">Compare files</span> <span aria-hidden="true">→</span></button>
+  </div>
+  <section id="report" aria-live="polite" aria-atomic="true" hidden>
+    <div class="line summary">
+      <h2 id="status"></h2>
+      <span id="counts"></span>
+    </div>
+    <div id="details"></div>
+    <div class="line repair" id="repair" hidden>
+      <span data-t="repairNote">Test the same reference against a corrected example.</span>
+      <button class="outline" id="fix" data-t="fix">Try corrected CSV</button>
+    </div>
+  </section>
+  <p id="feedback" role="status"></p>
+  <footer>
+    <p data-t="limit">UTF-8 · 8 MiB per file · 512 columns · Header required</p>
+    <p data-t="scope">Checks structure only. The header is record 1. Empty lines are skipped.</p>
+  </footer>
+</main>
+<script src="columntrail.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

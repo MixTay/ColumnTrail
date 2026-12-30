@@ -1,0 +1,21 @@
+{
+  "name": "columntrail",
+  "version": "0.1.0",
+  "description": "Check CSV headers, delimiter, column order and row widths locally in a browser, Node.js or CI.",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "docs/columntrail.js",
+  "bin": {
+    "columntrail": "bin/columntrail.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/standalone.cjs"
+  },
+  "files": ["bin", "docs/columntrail.js", "examples"],
+  "keywords": ["csv", "schema", "tsv", "data-validation", "offline"]
+}

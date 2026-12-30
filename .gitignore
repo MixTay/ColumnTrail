@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+# Keep private data outside the repo. Only commit synthetic examples.
+*.csv
+*.tsv
+*.psv
+*.xlsx
+*.xls
+!examples/*.csv
+!examples/*.tsv
+!examples/*.psv
+private/
+*.local.json
